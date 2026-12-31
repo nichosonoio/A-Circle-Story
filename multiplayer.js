@@ -36,8 +36,9 @@ function creaStanza() {
   });
   entraInStanza();
 }
-  if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
-function uniscitiStanza() {
+
+function uniscitiStanza() {  
+    if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
   mioNome = document.getElementById("nomeGiocatore").value.trim();
   codiceStanza = document.getElementById("codiceStanza").value.trim().toUpperCase();
   if (!mioNome || !codiceStanza) { alert("Scrivi nome e codice stanza"); return; }
