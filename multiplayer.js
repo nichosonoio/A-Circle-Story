@@ -9,12 +9,19 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
+let accessoPronto = false;
+firebase.auth().onAuthStateChanged(function(utente) {
+  accessoPronto = !!utente;
+});
+firebase.auth().signInAnonymously().catch(function(errore) {
+  console.error("Accesso anonimo fallito", errore);
+});
 let codiceStanza = null;
 let mioNome = null;
 let sonoHost = false;
 
 function creaStanza() {
+      if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
   mioNome = document.getElementById("nomeGiocatore").value.trim();
   if (!mioNome) { alert("Scrivi il tuo nome"); return; }
   codiceStanza = "CERCHIO-" + Math.floor(1000 + Math.random() * 9000);
@@ -29,7 +36,7 @@ function creaStanza() {
   });
   entraInStanza();
 }
-
+  if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
 function uniscitiStanza() {
   mioNome = document.getElementById("nomeGiocatore").value.trim();
   codiceStanza = document.getElementById("codiceStanza").value.trim().toUpperCase();
