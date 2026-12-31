@@ -37,14 +37,26 @@ function creaStanza() {
   entraInStanza();
 }
 
-function uniscitiStanza() {  
-    if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
+function uniscitiStanza() {
+  if (!accessoPronto) { alert("Connessione in corso, riprova tra un secondo"); return; }
   mioNome = document.getElementById("nomeGiocatore").value.trim();
   codiceStanza = document.getElementById("codiceStanza").value.trim().toUpperCase();
   if (!mioNome || !codiceStanza) { alert("Scrivi nome e codice stanza"); return; }
-  sonoHost = false;
-  db.ref("stanze/" + codiceStanza + "/giocatori/" + mioNome).set(true);
-  entraInStanza();
+  if (!/^CERCHIO-[0-9]{4}$/.test(codiceStanza)) {
+    alert("Il codice deve essere tipo CERCHIO-1234");
+    codiceStanza = null;
+    return;
+  }
+  db.ref("stanze/" + codiceStanza).once("value", function(snap) {
+    if (!snap.exists()) {
+      alert("Stanza " + codiceStanza + " non trovata. Controlla il codice.");
+      codiceStanza = null;
+      return;
+    }
+    sonoHost = false;
+    db.ref("stanze/" + codiceStanza + "/giocatori/" + mioNome).set(true);
+    entraInStanza();
+  });
 }
 function entraInStanza() {
   document.getElementById("infoStanza").innerHTML =
@@ -108,12 +120,17 @@ function risolviVotazione() {
     Object.values(voti).forEach(function(v) {
       conteggio[v] = (conteggio[v] || 0) + 1;
     });
-    let vincitore = null;
-    let massimo = -1;
-    Object.keys(conteggio).forEach(function(k) {
-      if (conteggio[k] > massimo) { massimo = conteggio[k]; vincitore = Number(k); }
+        if (Object.keys(conteggio).length === 0) { alert("Nessun voto ancora"); return; }
+    const massimo = Math.max.apply(null, Object.values(conteggio));
+    const candidati = Object.keys(conteggio).filter(function(k) {
+      return conteggio[k] === massimo;
     });
-    if (vincitore === null) { alert("Nessun voto ancora"); return; }
+    if (candidati.length > 1) {
+      db.ref("stanze/" + codiceStanza + "/voti").set(null);
+      alert("Pareggio! I voti sono stati azzerati, votate di nuovo.");
+      return;
+    }
+    const vincitore = Number(candidati[0]);
     const scelta = scene[scenaAttuale].scelte[vincitore];
     if (scelta.prova) {
       tiraProva(scelta);
