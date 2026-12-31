@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>A Circle Story</title>
+ 
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>A Circle Story</h1>
+<p id="stato">❤️ Vita: 10 &nbsp; ⭐ XP: 0</p>
+<p><button onclick="ricomincia()">↩️ Ricomincia da capo</button></p>
+<div id="multiplayer">
+  <input id="nomeGiocatore" placeholder="Il tuo nome">
+  <button onclick="creaStanza()">Crea stanza</button>
+  <input id="codiceStanza" placeholder="Codice stanza">
+  <button onclick="uniscitiStanza()">Unisciti</button>
+  <p id="infoStanza"></p>
+  <p id="listaGiocatori"></p>
+    <p id="listaVoti"></p>
+  <button id="pulsanteRisolvi" onclick="risolviVotazione()" style="display:none">Chiudi votazione e vai avanti</button>
+</div>
+<div id="palco">
+<div class="attore" id="attore-itachi"><img src="immagini/itachi.webp" alt="Itachi"><span>Itachi</span></div>
+<div class="attore" id="attore-toro"><img src="immagini/toro.webp" alt="Toro"><span>Toro</span></div>
+<div class="attore" id="attore-magocaz"><img src="immagini/magocaz.webp" alt="MagoCaz"><span>MagoCaz</span></div>
+</div>
+<div class="eroi">
+<div class="eroe"><img src="immagini/itachi.webp" alt="Itachi"><h3>Itachi</h3><p>«Vi carrio io»</p><p>FOR 14 · DES 18 · INT 13</p></div>
+<div class="eroe"><img src="immagini/toro.webp" alt="Toro"><h3>Toro</h3><p>«Fidatevi di me»</p><p>FOR 18 · DES 10 · INT 9</p></div>
+<div class="eroe"><img src="immagini/magocaz.webp" alt="MagoCaz"><h3>MagoCaz</h3><p>«Un passo alla volta»</p><p>FOR 8 · DES 9 · INT 19</p></div>
+</div>
+
+<div id="storia">
+  <p>Tre eroi. Un nemico. Una storia che solo voi conoscete.</p>
+  <button onclick="vai('inizio')">Inizia avventura</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+<script src="multiplayer.js"></script>
+</body>
+</html>
