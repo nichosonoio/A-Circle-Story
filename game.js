@@ -75,11 +75,22 @@ function tiraProva(scelta) {
   }, 80);
 }
 function ricomincia() {
+      if (codiceStanza && !sonoHost) {
+    alert("Solo l'host può ricominciare la partita.");
+    return;
+  }
+  if (codiceStanza && sonoHost) {
+    db.ref("stanze/" + codiceStanza).update({ voti: null, eventoDado: null });
+  }
   vita = 10;
   xp = 0;
   scenaAttuale = null;
   localStorage.removeItem("circleStory");
   document.getElementById("stato").innerHTML = "❤️ Vita: 10 &nbsp; ⭐ XP: 0";
+    if (codiceStanza && sonoHost) {
+    vai("inizio");
+    return;
+  }
   document.getElementById("storia").innerHTML =
     "<p>Tre eroi. Un nemico. Una storia che solo voi conoscete.</p>" +
     "<button onclick=\"vai('inizio')\">Inizia avventura</button>";

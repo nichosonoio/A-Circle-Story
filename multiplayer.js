@@ -85,7 +85,8 @@ function entraInStanza() {
         "<p><b>" + e.esito + "</b></p>" +
         "<p><i>In attesa che l'host continui...</i></p>";
     }
-    if (!sonoHost && dati.scena && dati.scena !== scenaAttuale) {
+        if (!sonoHost && dati.scena &&
+        (dati.scena !== scenaAttuale || dati.vita !== vita || dati.xp !== xp)) {
       vita = dati.vita;
       xp = dati.xp;
       vai(dati.scena);
